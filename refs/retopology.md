@@ -68,3 +68,27 @@ shoulders/hips stayed bad -> wrap humanoids. On an AI creature QR beat Houdini Q
 - Export characters as FBX: UE's glTF importer truncates skin weights to 4/vertex.
 - Interchange 5.5-5.7 regressions (normals discarded, bind pose from frame 0, morph + T0 crash,
   UCX broken in 5.5): legacy importer via `Interchange.FeatureFlags.Import.FBX 0`.
+
+## UVs (research 2026-11-22)
+- Flattening is solved and free (Blender 4.3+ Minimum Stretch/SLIM, Houdini UV Flatten 3.0 takes
+  any seam edge group); the open problems are where to cut and how to judge. Fully automatic seams
+  fail on organic shapes (Blender ~1360 charts/mesh, Smart UV makes hundreds of tiny islands);
+  learned seam models (PartUV, SeamCrafter, SeamFlow) have no public code yet.
+- What works: seams from anatomy. Parts from dominant skin weight (unnamed auto-rig bones: chains
+  between branch points), part borders as rings, b-1 cheapest-path cuts per part (cost = length x
+  camera visibility x convexity), Minimum Stretch, then cut wherever an island is squeezed below
+  half density (finger/toe/claw tips). Measured: 13 islands, Sander L2 1.01 vs the MetaHuman
+  template's 1.20. Never re-unwrap fingers with ABF (it crushed them).
+- Seam rules: limb = ring at each end + underside line; creature long seam on the least-seen side
+  (belly for third person); ring at every ear/horn/tail/leg base; fur skins: few big islands, no
+  mirroring (groom_root_uv / shell fur read skin UVs); garments: panel per island, grain straight;
+  hard surface: hard edge => UV seam.
+- Numbers: characters ~1500 px/m, face 2x, soles 0.5x; padding 4/8/16 px at 1K/2K/4K, halving per
+  mip; 4 texels between lightmap charts; one 0-1 set per material (UE UDIMs only via virtual
+  texturing); mirrored copies +1 U during the bake.
+- Grade with Sander stretch (L2 / L-inf, flips counted separately), density against an intended
+  per-face weight, seam density jumps, hard edges not on seams, tiny islands, fill, rasterised
+  padding/overlap. No tool publishes pass/fail numbers: calibrate on a template (MetaHuman body:
+  L2 1.20, angle p95 3.2, fill 72%). Smart UV scores LOW stretch - judge it by island count and fill.
+- Packing: CONCAVE + AXIS_ALIGNED (Blender's default rotation is free; CONCAVE + CARDINAL is buggy).
+  Paid help where it pays: UVPackmaster ($44) for fill; RizomUV only if anatomy seams keep failing.
