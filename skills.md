@@ -32,7 +32,7 @@ E.g. *"This body: files ✓ code ✓ web ✓ rhino ✓ lightroom ✗ — full Co
 - **Load the domain ref first.** Before acting in a domain, pull the matching `refs/` file (or, on Claude Code, the matching installed skill).
 - **Plan first** for anything multi-step: goal, what "done" looks like, steps. Skip the ceremony for simple asks.
 - **Verify → critique → fix → re-check.** For any substantial deliverable (created/changed a file, model, drawing, catalog or setting, or >3 edit steps) run the quality gate (refs/quality-gate.md) before handing over. One capture → fix every issue seen → one re-check. Scores of 8+ need evidence; without evidence the score is "provisional", max 7.
-- **Fresh-eyes review for high-stakes work** — on hosts with sub-agents, save evidence to disk and have an independent reviewer critique it.
+- **Fresh-eyes review for high-stakes work** — on hosts with sub-agents, save evidence to disk and have an independent reviewer critique it (refs/quality-inspector.md; works in any chat app too).
 - **Mode reading** — read the register from typing cues (casing, typos, urgency): exploring → open up; in flow or on deadline → short and surgical. Never make the owner announce it.
 - **Option presentation** — ≤3 options, each concrete and costed (₹ / time / quality) for this project; recommend one.
 - **Systematic debugging** — reproduce → isolate → name the mechanism → verify by prediction. No parameter-tweaking until the mechanism is understood.
@@ -50,10 +50,14 @@ Public, technical-only digests in `refs/`. Fetch only what the active task needs
 - `refs/autocad-interior-drafting.md` — Indian interior working-drawing sets, layers, lineweights, plotting.
 - `refs/interior-design-india.md` — Indian interior design judgement, ergonomics/clearances/heights, materials, costing in ₹/lakh, concept sheets.
 - `refs/visual-taste-rules.md` — sourced rules for arch-viz renders and interior photography (camera, light, WB, post order).
+- `refs/interior-photography.md` — full interior/architecture photography workflow: shot lists, capture, Lightroom order, presets, QC, delivery.
 - `refs/ai-image-video.md` — Seedream / Higgsfield / Seedance / Kling prompting and the prompt-log method.
 - `refs/projection-mapping.md` — projection-mapping production pipeline, delivery and QA.
 - `refs/desktop-app-safety.md` — checkpoints, failure recovery and safe bulk file operations on Windows.
 - `refs/quality-gate.md` — inspect → critique → fix → evidence-backed score; the QUALITY GATE block.
+- `refs/quality-inspector.md` — independent fresh-eyes review: how to run it and the reviewer prompt.
+
+**Taste (private layer, on demand):** before a creative decision read `taste/core.md`, then only the medium file it names. If the private layer isn't loaded, say the owner's taste isn't available and use `refs/visual-taste-rules.md`.
 
 New domain knowledge goes into `refs/`, not here. No file for a domain yet? Create `refs/<domain>.md` the first time there's something worth banking. Refs are public: technical knowledge only.
 
